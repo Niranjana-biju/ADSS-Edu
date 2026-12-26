@@ -1,0 +1,110 @@
+# ============================================================
+# ADSS Edu Portal — .gitignore
+# ============================================================
+
+# Environment variables & local secrets (keep templates)
+.env
+.env.*
+*.env
+!.env.example
+!**/.env.example
+*.pem
+*.key
+*.crt
+*.p12
+*.pfx
+secrets.*
+credentials.*
+
+# Python virtual environments & caches
+.venv/
+venv/
+env/
+ENV/
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+*.egg-info/
+.Python
+pip-wheel-metadata/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+.tox/
+
+# Node.js / Vite frontend
+node_modules/
+frontend/node_modules/
+dist/
+dist-ssr/
+frontend/dist/
+build/
+.vite/
+*.tsbuildinfo
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+.eslintcache
+
+# Local databases, dumps & backups (may contain personal or private data)
+# Safe schema, migration, and seed .sql files remain committable.
+*.db
+*.db-journal
+*.db-wal
+*.db-shm
+*.sqlite
+*.sqlite3
+*.sqlite3-journal
+*.dump
+*.backup
+*.bak
+*dump*.sql
+*backup*.sql
+*.data.sql
+*.local.sql
+*.private.sql
+*.sql.gz
+*.sql.zip
+pgdata/
+data/postgres/
+backend/dumps/
+dumps/
+backups/
+!backend/alembic/**/*.sql
+!backend/schema*.sql
+!backend/sql/*.sql
+!schema.sql
+
+# Uploaded MOM documents & generated private files
+backend/uploads/*
+!backend/uploads/.gitkeep
+uploads/*
+!uploads/.gitkeep
+tmp/
+temp/
+*.tmp
+
+# Logs & runtime output
+logs/
+*.log
+*.pid
+*.seed
+*.out
+
+# IDE, editor & OS files
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+Desktop.ini
+ehthumbs.db
+
+# Local agent/tooling runtime artifacts
+.github/modernize/

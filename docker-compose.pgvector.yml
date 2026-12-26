@@ -1,0 +1,21 @@
+services:
+  postgres:
+    image: pgvector/pgvector:pg16
+    container_name: adss-pgvector
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: adss_edu
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres_change_me
+    ports:
+      - "127.0.0.1:5432:5432"
+    volumes:
+      - adss_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d adss_edu"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  adss_pgdata:
